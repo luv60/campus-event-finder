@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse campus workshops and club events and RSVP for a seat.">
+    <title>Campus Event Finder</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="page-width header-content">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"><span class="icon-calendar"></span></span>
+          <span>Campus Event Finder</span>
+        </a>
+        <nav class="header-actions" aria-label="Account">
+          <button type="button" class="header-link" id="open-history">My events</button>
+          <button type="button" class="primary-button" id="account-action">Sign in</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-width">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Find your next <span>campus event.</span></h1>
+          <p>Pick up a new skill, meet your people, and see what’s happening on campus.</p>
+          <a class="primary-button hero-link" href="#events">Browse events <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-photo" aria-hidden="true"></div>
+      </section>
+
+      <section class="events-section" id="events" aria-labelledby="events-title">
+        <div class="events-heading">
+          <h2 id="events-title">Upcoming events</h2>
+          <div class="search-field">
+            <label class="visually-hidden" for="event-search">Search by event title</label>
+            <span class="icon-search" aria-hidden="true"></span>
+            <input type="search" id="event-search" placeholder="Search events…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="event-toolbar">
+          <div class="category-filters" role="group" aria-label="Filter by category">
+            <button type="button" data-category="All" aria-pressed="true">All events</button>
+            <button type="button" data-category="Coding" aria-pressed="false">Coding</button>
+            <button type="button" data-category="Design" aria-pressed="false">Design</button>
+            <button type="button" data-category="Clubs" aria-pressed="false">Clubs</button>
+          </div>
+          <div class="toolbar-side">
+            <div class="extra-filters" role="group" aria-label="Event options">
+              <label><input type="checkbox" id="open-seats-filter"> Open seats</label>
+              <label><input type="checkbox" id="saved-filter"> Saved only</label>
+            </div>
+            <p class="result-count" id="result-count" role="status"></p>
+          </div>
+        </div>
+
+        <p class="visually-hidden" id="event-status" role="status"></p>
+        <div class="event-grid" id="event-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true"><span class="icon-search"></span></span>
+          <h3 id="empty-title">No events found</h3>
+          <p id="empty-description">Try another search or clear a filter.</p>
+          <button type="button" class="secondary-button" id="clear-filters">Clear filters</button>
+        </div>
+        <noscript><p>Enable JavaScript to browse events and manage your RSVP.</p></noscript>
+      </section>
+    </main>
+
+    <dialog class="account-dialog" id="signin-dialog" aria-labelledby="signin-title">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="signin-title">Sign in</h2>
+          <p class="dialog-description" id="signin-description"></p>
+        </div>
+        <button type="button" class="dialog-close" aria-label="Close sign-in" data-close-dialog>×</button>
+      </div>
+      <form class="signin-form" id="signin-form">
+        <label for="signin-email">Email address</label>
+        <input type="email" id="signin-email" autocomplete="email" placeholder="you@example.edu" maxlength="254" aria-describedby="signin-note" required>
+        <p class="signin-note" id="signin-note">This demo uses your email to find your RSVPs and saved events in this browser.</p>
+        <p class="form-error" id="signin-error" role="alert" hidden></p>
+        <button type="submit" class="primary-button">Sign in</button>
+      </form>
+    </dialog>
+
+    <dialog class="account-dialog history-dialog" id="history-dialog" aria-labelledby="history-title">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="history-title">My events</h2>
+          <p class="dialog-description" id="history-email"></p>
+        </div>
+        <button type="button" class="dialog-close" aria-label="Close history" data-close-dialog>×</button>
+      </div>
+      <ol class="history-list" id="history-list" aria-label="Enrollment history"></ol>
+      <div class="history-empty" id="history-empty" hidden>
+        <h3>No enrollments yet</h3>
+        <p>Your RSVPs and cancellations will appear here.</p>
+        <a class="secondary-button" href="#events" data-close-dialog>Browse events</a>
+      </div>
+    </dialog>
+
+    <dialog class="account-dialog ticket-dialog" id="ticket-dialog" aria-labelledby="ticket-label ticket-title">
+      <div class="ticket-toolbar">
+        <button type="button" class="header-link" data-close-dialog><span aria-hidden="true">←</span> My events</button>
+        <p id="ticket-label">Event ticket</p>
+      </div>
+      <article class="event-ticket">
+        <img class="ticket-photo" id="ticket-photo" alt="">
+        <div class="ticket-event">
+          <div class="ticket-labels">
+            <p class="category-label" id="ticket-category"></p>
+            <p class="ticket-confirmed"><span aria-hidden="true">✓</span> Confirmed</p>
+          </div>
+          <h2 id="ticket-title"></h2>
+          <p class="event-date"><span class="icon-calendar" aria-hidden="true"></span><time id="ticket-date"></time></p>
+        </div>
+        <dl class="ticket-details">
+          <div>
+            <dt>Attendee</dt>
+            <dd id="ticket-attendee"></dd>
+          </div>
+          <div>
+            <dt>Enrolled on</dt>
+            <dd><time id="ticket-enrolled-on"></time></dd>
+          </div>
+        </dl>
+      </article>
+      <a class="primary-button ticket-download" id="ticket-calendar" download>Download calendar event <span aria-hidden="true">↓</span></a>
+    </dialog>
+
+    <template id="history-entry">
+      <li class="history-entry">
+        <img class="history-photo" alt="">
+        <div class="history-event">
+          <p class="history-event-title"></p>
+          <time class="history-event-date"></time>
+        </div>
+        <div class="history-action">
+          <div class="history-action-controls">
+            <span class="history-status"></span>
+            <button type="button" class="history-ticket-trigger" aria-haspopup="dialog" hidden>View ticket <span aria-hidden="true">→</span></button>
+          </div>
+          <time class="history-timestamp"></time>
+        </div>
+      </li>
+    </template>
+
+    <template id="event-card">
+      <article class="event-card">
+        <div class="event-media">
+          <img class="event-photo" alt="">
+          <button type="button" class="bookmark-button" aria-pressed="false"><span class="icon-bookmark" aria-hidden="true"></span></button>
+        </div>
+        <div class="event-details">
+          <p class="category-label"></p>
+          <h3 class="event-title"></h3>
+          <p class="event-date"><span class="icon-calendar" aria-hidden="true"></span><time></time></p>
+          <div class="card-actions">
+            <span class="availability"></span>
+            <button type="button" class="primary-button rsvp-button"></button>
+          </div>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
