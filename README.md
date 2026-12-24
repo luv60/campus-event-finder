@@ -1,16 +1,9 @@
 # Campus Event Finder
 
-Campus Event Finder is a responsive web app for browsing campus workshops and club events. It uses plain HTML, CSS, and JavaScript.
+Open `index.html` in a browser to run the app.
 
-## Run locally
+When a student takes the last seat, the app keeps **Cancel RSVP** available so they can release it.
 
-Clone or download the repository and open `index.html` in a modern browser. The app runs without a build step.
+With two more hours, I would add a shared RSVP store so students on different devices see the same seat counts.
 
-## What you can do
-
-- Search for events by title and filter by category, seat availability, or saved events.
-- Sign in with an email address to save events, RSVP, and cancel a reservation.
-- Open **My events** to see your enrollment and cancellation history.
-- View confirmed tickets and download their all-day calendar entries as `.ics` files.
-
-Sign-in is a local demo. The browser stores saved events and enrollment history by email. Seat counts reflect reservations made in the same browser, and the app starts with six sample events.
+I chose the feature additions and directed the revisions, while Codex implemented and tested the code. ImageGen generated the photos, and the [iCalendar specification](https://www.rfc-editor.org/rfc/rfc5545.html) guided the calendar export.
